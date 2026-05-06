@@ -41,10 +41,10 @@ export default function TemplateModern({ resume = {} }) {
   return (
     <div className="font-sans text-[14px] leading-relaxed">
       <div className="border-b pb-4 mb-5">
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="text-3xl font-bold tracking-tight pb-2">
           {safeText(resume.name) || "Your Name"}
         </h1>
-        <p className="text-gray-700 mt-1">
+        <p className="text-gray-700 pt-1">
           {safeText(resume.role) || "Your Role"}
         </p>
       </div>
@@ -129,12 +129,12 @@ export default function TemplateModern({ resume = {} }) {
 
             return (
               <div key={i} className="mt-4">
-                <p className="font-semibold text-sm">{safeText(title)}</p>
+                <p className="font-semibold text-sm pb-2">{safeText(title)}</p>
 
                 {renderList(description)}
 
                 {toArray(tech).length > 0 && (
-                  <p className="text-xs text-gray-600 mt-1">
+                  <p className="text-xs text-gray-600 pt-1">
                     <span className="font-medium">Tech:</span>{" "}
                     {toArray(tech).join(", ")}
                   </p>

@@ -3,7 +3,7 @@ import { useState } from "react";
 import ResumeForm from "../_components/resume/ResumeForm";
 import ResumePreview from "../_components/resume/ResumePreview";
 import ATSScore from "../_components/resume/ATSScore";
-import html2pdf from "html2pdf.js";
+import Link from "next/link";
 
 export default function Page() {
   const [resume, setResume] = useState({
@@ -18,50 +18,48 @@ export default function Page() {
   const [template, setTemplate] = useState("modern");
   const [score, setScore] = useState(0);
 
-  const downloadPDF = () => {
-    const element = document.getElementById("resume");
-    html2pdf().from(element).save("resume.pdf");
-  };
-
   return (
-    <div className="min-h-screen bg-gray-950 text-white px-6 py-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold bg-linear-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">
-          Resume Builder
-        </h1>
+    <div className="min-h-screen bg-gray-950 text-white px-4 sm:px-6 lg:px-10 py-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+        <h1 className="text-xl sm:text-2xl font-bold">Resume Builder</h1>
 
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
+          <Link
+            href={"/homepage"}
+            className="px-3 py-1 bg-blue-600 rounded text-sm sm:text-base"
+          >
+            Home
+          </Link>
+
           <button
             onClick={() => setTemplate("modern")}
-            className="bg-green-600 px-3 py-1 rounded"
+            className="px-3 py-1 bg-green-600 rounded text-sm sm:text-base"
           >
             Modern
           </button>
+
           <button
             onClick={() => setTemplate("minimal")}
-            className="bg-gray-700 px-3 py-1 rounded"
+            className="px-3 py-1 bg-gray-700 rounded text-sm sm:text-base"
           >
             Minimal
-          </button>
-          <button
-            onClick={downloadPDF}
-            className="bg-blue-600 px-3 py-1 rounded"
-          >
-            📄 Download
           </button>
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-[1fr_1.2fr] gap-6">
-        <ResumeForm resume={resume} setResume={setResume} setScore={setScore} />
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-6">
+        <div className="bg-gray-900 p-4 sm:p-5 rounded-xl shadow-lg">
+          <ResumeForm
+            resume={resume}
+            setResume={setResume}
+            setScore={setScore}
+          />
+        </div>
 
         <div className="space-y-4">
           <ATSScore score={score} />
 
-          <div
-            id="resume"
-            className="bg-white text-black p-4 rounded-xl shadow-xl max-h-[80vh] overflow-auto"
-          >
+          <div className="bg-white text-black rounded-xl p-3 sm:p-4 shadow-xl lg:sticky lg:top-24 overflow-auto max-h-[80vh]">
             <ResumePreview resume={resume} template={template} />
           </div>
         </div>
