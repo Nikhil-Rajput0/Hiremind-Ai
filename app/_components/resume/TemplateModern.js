@@ -1,14 +1,17 @@
 export default function TemplateModern({ resume = {} }) {
+  // 🔒 Helpers (bulletproof)
   const toArray = (val) => {
     if (!val) return [];
     if (Array.isArray(val)) return val;
     if (typeof val === "string") {
+      // split comma/newline strings
       return val
         .split(/,|\n/)
         .map((s) => s.trim())
         .filter(Boolean);
     }
     if (typeof val === "object") {
+      // flatten object values
       return Object.values(val).flatMap((v) => toArray(v));
     }
     return [String(val)];
@@ -108,12 +111,12 @@ export default function TemplateModern({ resume = {} }) {
 
             return (
               <div key={i} className="mt-3">
-                <p className="font-semibold pb-2">{safeText(title)}</p>
+                <p className="font-semibold">{safeText(title)}</p>
 
                 {renderList(description)}
 
                 {toArray(tech).length > 0 && (
-                  <p className="text-xs text-gray-600 pt-1">
+                  <p className="text-xs text-gray-600 mt-1">
                     Tech: {toArray(tech).join(", ")}
                   </p>
                 )}

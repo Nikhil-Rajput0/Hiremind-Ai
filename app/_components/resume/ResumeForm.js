@@ -70,16 +70,12 @@ export default function ResumeForm({ resume, setResume, setScore }) {
         ...res.data.data,
       }));
 
+      // Update credits if returned from backend
       if (res.data.data?.credits !== undefined) {
         setUserData((prev) => ({
           ...prev,
           credits: res.data.data.credits,
         }));
-      }
-
-      // Set ATS score if returned
-      if (res.data?.score !== undefined) {
-        setScore(res.data.score);
       }
 
       toast.success(res.data?.message || "Resume improved by AI!");
@@ -115,6 +111,11 @@ export default function ResumeForm({ resume, setResume, setScore }) {
         },
         { withCredentials: true },
       );
+
+      // Set ATS score if returned
+      if (res.data?.resume?.score !== undefined) {
+        setScore(res.data.resume.score);
+      }
 
       // Update user data with latest info
       if (res.data?.user) {
@@ -327,6 +328,7 @@ export default function ResumeForm({ resume, setResume, setScore }) {
         </button>
       </div>
 
+      {/* Credit Cost Info */}
       <div className="text-center text-gray-500 text-xs pt-1">
         {userData?.isLifetime || userData?.subscription?.isActive ? (
           <span className="text-green-400">

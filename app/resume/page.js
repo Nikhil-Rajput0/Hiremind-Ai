@@ -56,9 +56,11 @@ export default function Page() {
           />
         </div>
 
+        {/* PREVIEW */}
         <div className="space-y-4">
           <ATSScore score={score} />
 
+          {/* Sticky preview on desktop */}
           <div className="bg-white text-black rounded-xl p-3 sm:p-4 shadow-xl lg:sticky lg:top-24 overflow-auto max-h-[80vh]">
             <ResumePreview resume={resume} template={template} />
           </div>
