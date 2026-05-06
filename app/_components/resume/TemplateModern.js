@@ -28,9 +28,11 @@ export default function TemplateModern({ resume = {} }) {
     const arr = toArray(items);
     if (arr.length === 0) return null;
     return (
-      <ul className="list-disc ml-5 text-sm mt-1">
+      <ul className="list-disc ml-5 text-sm pt-2">
         {arr.map((item, idx) => (
-          <li key={idx}>{safeText(item)}</li>
+          <li key={idx} className="pb-1 pt-1">
+            {safeText(item)}
+          </li>
         ))}
       </ul>
     );
@@ -43,8 +45,8 @@ export default function TemplateModern({ resume = {} }) {
     <div>
       {/* 🔥 HEADER */}
       <div className="border-b pb-4 mb-4">
-        <h1 className="text-3xl font-bold">{safeText(resume.name)}</h1>
-        <p className="text-gray-700">{safeText(resume.role)}</p>
+        <h1 className="text-3xl font-bold pb-3">{safeText(resume.name)}</h1>
+        <p className="text-gray-700 pt-2">{safeText(resume.role)}</p>
       </div>
 
       {/* 🔥 SUMMARY */}
@@ -77,10 +79,12 @@ export default function TemplateModern({ resume = {} }) {
 
           {resume.experience.map((exp, i) => (
             <div key={i} className="mt-3">
-              <p className="font-semibold">
+              <p className="font-semibold pb-3">
                 {safeText(exp.title || exp.role)} – {safeText(exp.company)}
               </p>
-              <p className="text-xs text-gray-600">{safeText(exp.duration)}</p>
+              <p className="text-xs text-gray-600 pt-1 pb-1">
+                {safeText(exp.duration)}
+              </p>
 
               {renderList([
                 ...(toArray(exp.responsibilities) || []),
@@ -109,8 +113,8 @@ export default function TemplateModern({ resume = {} }) {
             const tech = proj?.techStack || proj?.["Technologies Used"] || [];
 
             return (
-              <div key={i} className="mt-3">
-                <p className="font-semibold">{safeText(title)}</p>
+              <div key={i} className="pt-3">
+                <p className="font-semibold pb-1">{safeText(title)}</p>
 
                 {renderList(description)}
 
