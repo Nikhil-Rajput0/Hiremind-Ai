@@ -50,7 +50,9 @@ function Page() {
 
   if (!resume) {
     return (
-      <div className="text-white text-center mt-20">Loading resume...</div>
+      <div className="flex justify-center items-start pt-10">
+        <div className="w-16 h-16 border-4 border-gray-300 border-t-green-500 rounded-full animate-spin"></div>
+      </div>
     );
   }
 
@@ -58,7 +60,7 @@ function Page() {
     <>
       <header className="w-full py-4 px-6 sm:px-10 bg-gray-950 text-white border-b border-white/10">
         <nav className="flex items-center justify-between">
-          <Image alt="Logo" src={logo} height={40} width={40} />
+          <Image alt="Logo" src={logo} height={90} width={90} />
 
           <div className="flex gap-3">
             <Link
