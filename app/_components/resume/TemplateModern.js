@@ -1,17 +1,14 @@
 export default function TemplateModern({ resume = {} }) {
-  // 🔒 Helpers (bulletproof)
   const toArray = (val) => {
     if (!val) return [];
     if (Array.isArray(val)) return val;
     if (typeof val === "string") {
-      // split comma/newline strings
       return val
         .split(/,|\n/)
         .map((s) => s.trim())
         .filter(Boolean);
     }
     if (typeof val === "object") {
-      // flatten object values
       return Object.values(val).flatMap((v) => toArray(v));
     }
     return [String(val)];
@@ -21,88 +18,109 @@ export default function TemplateModern({ resume = {} }) {
     if (val == null) return "";
     if (typeof val === "string") return val;
     if (Array.isArray(val)) return val.join(", ");
-    if (typeof val === "object") return JSON.stringify(val);
     return String(val);
   };
 
   const renderList = (items) => {
     const arr = toArray(items);
-    if (arr.length === 0) return null;
+    if (!arr.length) return null;
+
     return (
-      <ul className="list-disc ml-5 text-sm mt-1">
+      <ul className="list-disc ml-5 text-sm mt-2 space-y-1">
         {arr.map((item, idx) => (
-          <li key={idx}>{safeText(item)}</li>
+          <li key={idx} className="leading-relaxed">
+            {safeText(item)}
+          </li>
         ))}
       </ul>
     );
   };
 
-  // 🔥 Normalize top-level fields
   const skillsArray = toArray(resume.skills);
 
   return (
-    <div>
-      {/* 🔥 HEADER */}
-      <div className="border-b pb-4 mb-4">
-        <h1 className="text-3xl font-bold">{safeText(resume.name)}</h1>
-        <p className="text-gray-700">{safeText(resume.role)}</p>
+    <div className="font-sans text-[14px] leading-relaxed">
+      <div className="border-b pb-4 mb-5">
+        <h1 className="text-3xl font-bold tracking-tight">
+          {safeText(resume.name) || "Your Name"}
+        </h1>
+        <p className="text-gray-700 mt-1">
+          {safeText(resume.role) || "Your Role"}
+        </p>
       </div>
 
-      {/* 🔥 SUMMARY */}
       {resume.summary && (
-        <div className="mb-4">
-          <h2 className="text-lg font-semibold border-b pb-1">Summary</h2>
-          <p className="text-sm mt-2 leading-relaxed">
+        <section className="mb-5">
+          <h2 className="text-lg font-semibold border-b pb-1 uppercase tracking-wide">
+            Professional Summary
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-gray-800">
             {safeText(resume.summary)}
           </p>
-        </div>
+        </section>
       )}
 
-      {/* 🔥 SKILLS */}
-      <div className="mb-4">
-        <h2 className="text-lg font-semibold border-b pb-1">Skills</h2>
+      {skillsArray.length > 0 && (
+        <section className="mb-5">
+          <h2 className="text-lg font-semibold border-b pb-1 uppercase tracking-wide">
+            Skills
+          </h2>
 
-        <div className="mt-2 text-sm">
-          {skillsArray.length > 0 ? (
-            <p>{skillsArray.join(", ")}</p>
-          ) : (
-            <p>No skills added</p>
-          )}
-        </div>
-      </div>
+          <div className="flex flex-wrap gap-2 mt-2">
+            {skillsArray.map((skill, i) => (
+              <span
+                key={i}
+                className="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs"
+              >
+                {safeText(skill)}
+              </span>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* 🔥 EXPERIENCE */}
       {Array.isArray(resume.experience) && resume.experience.length > 0 && (
-        <div className="mb-4">
-          <h2 className="text-lg font-semibold border-b pb-1">Experience</h2>
+        <section className="mb-5">
+          <h2 className="text-lg font-semibold border-b pb-1 uppercase tracking-wide">
+            Experience
+          </h2>
 
           {resume.experience.map((exp, i) => (
-            <div key={i} className="mt-3">
-              <p className="font-semibold">
-                {safeText(exp.title || exp.role)} – {safeText(exp.company)}
-              </p>
-              <p className="text-xs text-gray-600">{safeText(exp.duration)}</p>
+            <div key={i} className="mt-4">
+              <div className="flex justify-between items-start">
+                <div>
+                  <p className="font-semibold text-sm">
+                    {safeText(exp.title || exp.role)}{" "}
+                    {exp.company && (
+                      <span className="text-gray-700">
+                        • {safeText(exp.company)}
+                      </span>
+                    )}
+                  </p>
+                </div>
+                <span className="text-xs text-gray-500 whitespace-nowrap">
+                  {safeText(exp.duration)}
+                </span>
+              </div>
 
               {renderList([
-                ...(toArray(exp.responsibilities) || []),
-                ...(toArray(exp.achievements) || []),
+                ...toArray(exp.responsibilities),
+                ...toArray(exp.achievements),
               ])}
             </div>
           ))}
-        </div>
+        </section>
       )}
 
-      {/* 🔥 PROJECTS */}
       {Array.isArray(resume.projects) && resume.projects.length > 0 && (
-        <div>
-          <h2 className="text-lg font-semibold border-b pb-1">Projects</h2>
+        <section>
+          <h2 className="text-lg font-semibold border-b pb-1 uppercase tracking-wide">
+            Projects
+          </h2>
 
           {resume.projects.map((proj, i) => {
             const title =
-              proj?.title ||
-              proj?.["Project Name"] ||
-              proj?.["Name"] ||
-              "Untitled";
+              proj?.title || proj?.["Project Name"] || "Untitled Project";
 
             const description =
               proj?.description || proj?.["Description"] || "";
@@ -110,20 +128,21 @@ export default function TemplateModern({ resume = {} }) {
             const tech = proj?.techStack || proj?.["Technologies Used"] || [];
 
             return (
-              <div key={i} className="mt-3">
-                <p className="font-semibold">{safeText(title)}</p>
+              <div key={i} className="mt-4">
+                <p className="font-semibold text-sm">{safeText(title)}</p>
 
                 {renderList(description)}
 
                 {toArray(tech).length > 0 && (
                   <p className="text-xs text-gray-600 mt-1">
-                    Tech: {toArray(tech).join(", ")}
+                    <span className="font-medium">Tech:</span>{" "}
+                    {toArray(tech).join(", ")}
                   </p>
                 )}
               </div>
             );
           })}
-        </div>
+        </section>
       )}
     </div>
   );
