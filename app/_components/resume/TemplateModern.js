@@ -1,5 +1,4 @@
 export default function TemplateModern({ resume = {} }) {
-  // 🔒 Helpers (bulletproof)
   const toArray = (val) => {
     if (!val) return [];
     if (Array.isArray(val)) return val;

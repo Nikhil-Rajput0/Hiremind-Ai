@@ -18,6 +18,26 @@ export default function Page() {
   const [template, setTemplate] = useState("modern");
   const [score, setScore] = useState(0);
 
+  const downloadPDF = async () => {
+    const html2pdf = (await import("html2pdf.js")).default;
+
+    const element = document.getElementById("resume");
+
+    html2pdf()
+      .set({
+        margin: 0,
+        filename: "resume.pdf",
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+        },
+      })
+      .from(element)
+      .save();
+  };
+
   return (
     <div className="min-h-screen bg-gray-950 text-white px-4 sm:px-6 lg:px-10 py-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
@@ -43,6 +63,13 @@ export default function Page() {
             className="px-3 py-1 bg-gray-700 rounded text-sm sm:text-base"
           >
             Minimal
+          </button>
+
+          <button
+            onClick={downloadPDF}
+            className="bg-blue-600 px-3 py-1 rounded"
+          >
+            📄 Download
           </button>
         </div>
       </div>
