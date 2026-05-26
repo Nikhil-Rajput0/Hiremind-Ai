@@ -1,6 +1,15 @@
 @import "tailwindcss";
 
-/* TOP OF globals.css - BEFORE EVERYTHING ELSE */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
 
 @layer base {
   * {

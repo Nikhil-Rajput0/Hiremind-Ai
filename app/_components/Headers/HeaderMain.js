@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { IoHomeOutline } from "react-icons/io5";
+import { IoHomeOutline, IoSearch } from "react-icons/io5";
 import { CgProfile } from "react-icons/cg";
 import { CiDollar } from "react-icons/ci";
 import { MdSupportAgent } from "react-icons/md";
@@ -11,6 +11,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { User, User2 } from "lucide-react";
 
 function HeaderMain() {
   const router = useRouter();
@@ -77,6 +78,16 @@ function HeaderMain() {
           </motion.div>
         );
       })}
+
+      {userData?.role === "admin" && (
+        <Link
+          href={"/admin"}
+          className="flex gap-1 items-center justify-center text-gray-300 hover:text-white"
+        >
+          <IoSearch />
+          Admin
+        </Link>
+      )}
 
       <motion.button
         onClick={() => {

@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
 import userContext from "./UserContext";
-import toast from "react-hot-toast";
 import axios from "axios";
 import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "react-hot-toast";
 
 const UserContextProvider = ({ children }) => {
   const [userData, setUserData] = useState({});
@@ -26,6 +26,13 @@ const UserContextProvider = ({ children }) => {
   const [generatedResume, setGeneratedResume] = useState([]);
   const [loading, setLoading] = useState(true);
   const [plans, setPlans] = useState([]);
+  const [allUsers, setAllUsers] = useState([]);
+  const [complaints, setComplaints] = useState([]);
+  const [allInterviews, setAllInterviews] = useState([]);
+  const [loadingData, setLoadingData] = useState(false);
+  const [page, setPage] = useState(1);
+  const [allResumes, setAllResumes] = useState([]);
+  const [allUsersData, setAllUersData] = useState([]);
 
   const router = useRouter();
   const pathname = usePathname();
@@ -39,9 +46,17 @@ const UserContextProvider = ({ children }) => {
         },
       );
 
-      setUserData(res.data.user);
-      setInterview(res.data?.user?.interviews || []);
-      setGeneratedResume(res.data?.user?.resumes || []);
+      const user = res?.data?.user;
+      setUserData(user);
+      setInterview(user?.interviews || []);
+      setGeneratedResume(user?.resumes || []);
+
+      if (pathname.startsWith("/admin")) {
+        if (user?.role !== "admin") {
+          router.push("/authentication/signIn");
+          toast.error("Unauthorized access. Admins only.");
+        }
+      }
     } catch (err) {
       if (pathname.startsWith("/homepage")) {
         router.push("/authentication/signIn");
@@ -57,7 +72,7 @@ const UserContextProvider = ({ children }) => {
         "https://hiremind-ai-backend.onrender.com/api/v1/plans/plan",
         { withCredentials: true },
       );
-      setPlans(res.data?.plan);
+      setPlans(res?.data?.plan);
     } catch (err) {
       console.log("Failed to fetch plans:", err.message);
     }
@@ -79,10 +94,70 @@ const UserContextProvider = ({ children }) => {
     }
   }, []);
 
+  const getAllUsers = async () => {
+    try {
+      const res = await axios.get(
+        `https://hiremind-ai-backend.onrender.com/api/v1/users/allUsers`,
+        { withCredentials: true },
+      );
+      const resData = await axios.get(
+        `https://hiremind-ai-backend.onrender.com/api/v1/users/allUsers?page=${page}&limit=6`,
+        { withCredentials: true },
+      );
+      setAllUsers(res.data);
+      setAllUersData(resData.data);
+    } catch (error) {
+      console.log("Error", error.message);
+    }
+  };
+
+  const getAllComplaints = async () => {
+    try {
+      const res = await axios.get(
+        "https://hiremind-ai-backend.onrender.com/api/v1/supports/getSupport",
+        { withCredentials: true },
+      );
+      setComplaints(res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const getAllInterviews = async () => {
+    try {
+      const res = await axios.get(
+        `https://hiremind-ai-backend.onrender.com/api/v1/interviews/getAllInterviews?page=${page}&limit=6`,
+        { withCredentials: true },
+      );
+      setAllInterviews(res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const getAllResumes = async () => {
+    setLoadingData(true);
+    try {
+      const res = await axios.get(
+        `https://hiremind-ai-backend.onrender.com/api/v1/resume/allResumes?page=${page}&limit=6`,
+        { withCredentials: true },
+      );
+      setAllResumes(res.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoadingData(false);
+    }
+  };
+
   useEffect(() => {
     getData();
     getPlans();
-  }, [pathname]);
+    getAllUsers();
+    getAllComplaints();
+    getAllInterviews();
+    getAllResumes();
+  }, [pathname, page]);
 
   if (loading)
     return (
@@ -150,6 +225,15 @@ const UserContextProvider = ({ children }) => {
         setPlans,
         setGeneratedResume,
         refreshUserData,
+        allUsers,
+        setAllUsers,
+        complaints,
+        allInterviews,
+        setPage,
+        page,
+        allResumes,
+        loadingData,
+        allUsersData,
       }}
     >
       {children}
