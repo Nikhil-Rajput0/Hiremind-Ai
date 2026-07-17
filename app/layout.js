@@ -200,29 +200,59 @@ export default function RootLayout({ children }) {
         <UserContextProvider>
           {children}
           <Toaster
-            position="top-right"
+            position="bottom-right"
+            reverseOrder={false}
+            gutter={12}
             containerStyle={{
-              pointerEvents: "none",
-
-              zIndex: 800,
+              top: 20,
+              right: 20,
+              zIndex: 9999,
             }}
             toastOptions={{
-              duration: 3000,
+              duration: 4000,
+
               style: {
-                background: "#111",
+                background: "rgba(17, 24, 39, 0.85)",
                 color: "#fff",
-                borderRadius: "10px",
-                padding: "12px 16px",
-                pointerEvents: "auto",
+                backdropFilter: "blur(18px)",
+                WebkitBackdropFilter: "blur(18px)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                borderRadius: "16px",
+                padding: "16px 18px",
+                fontSize: "14px",
+                fontWeight: 500,
+                minWidth: "340px",
+                boxShadow:
+                  "0 10px 40px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.05)",
               },
+
               success: {
+                iconTheme: {
+                  primary: "#22c55e",
+                  secondary: "#fff",
+                },
                 style: {
-                  background: "#16a34a",
+                  borderLeft: "4px solid #22c55e",
                 },
               },
+
               error: {
+                iconTheme: {
+                  primary: "#ef4444",
+                  secondary: "#fff",
+                },
                 style: {
-                  background: "#dc2626",
+                  borderLeft: "4px solid #ef4444",
+                },
+              },
+
+              loading: {
+                iconTheme: {
+                  primary: "#3b82f6",
+                  secondary: "#fff",
+                },
+                style: {
+                  borderLeft: "4px solid #3b82f6",
                 },
               },
             }}
